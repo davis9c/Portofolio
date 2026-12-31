@@ -11,8 +11,11 @@
     <link href="./vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
         crossorigin="anonymous">
-    <link rel="stylesheet" href="./css/style.css">
-    <script type="module" src="./js/script.js?v=20261231-cv5"></script>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./css/style.css?v=20261231-theme7">
+    <script type="module" src="./js/script.js?v=20261231-cv9"></script>
 </head>
 
 <body>
@@ -42,21 +45,20 @@
                 <div class="theme-control ms-2">
                     <button class="theme-menu-toggle" type="button" aria-haspopup="menu"
                         aria-expanded="false" aria-label="Pilihan tema" title="Pilihan tema">
-                        <span class="theme-menu-icon" aria-hidden="true">◐</span>
-                        <span class="theme-menu-chevron" aria-hidden="true">⌄</span>
+                        <i class="theme-menu-icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
                     </button>
                     <div class="theme-menu" role="menu" aria-label="Pilihan tema">
                         <button class="theme-menu-option" type="button" role="menuitem"
                             data-theme="light" aria-label="Tema terang">
-                            <span aria-hidden="true">☀</span><span>Terang</span>
+                            <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Terang</span>
                         </button>
                         <button class="theme-menu-option" type="button" role="menuitem"
                             data-theme="auto" aria-label="Tema otomatis">
-                            <span aria-hidden="true">◐</span><span>Otomatis</span>
+                            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Otomatis</span>
                         </button>
                         <button class="theme-menu-option" type="button" role="menuitem"
                             data-theme="dark" aria-label="Tema gelap">
-                            <span aria-hidden="true">☾</span><span>Gelap</span>
+                            <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Gelap</span>
                         </button>
                     </div>
                 </div>
@@ -431,6 +433,14 @@
     </footer>
 
     <button id="btnGoTop" type="button" class="go-top" aria-label="Kembali ke atas">↑</button>
+    <button id="ambientAudioToggle" type="button"
+        class="ambient-audio-toggle" aria-label="Putar musik latar"
+        aria-pressed="false" title="Putar musik latar">
+        <i class="ambient-audio-icon fa-solid fa-volume-xmark" aria-hidden="true"></i>
+        <span class="ambient-equalizer" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
 </body>
 
 </html>

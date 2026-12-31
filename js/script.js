@@ -1,7 +1,9 @@
+import { AmbientAudio } from './ambientAudio.js?v=20261231-audio1';
+
 const root = document.documentElement;
 const themeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-theme]'));
 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-const storedTheme = localStorage.getItem('portfolio-theme') || 'auto';
+const storedTheme = 'auto';
 
 function applyTheme(theme) {
     let resolvedTheme = theme;
@@ -11,7 +13,8 @@ function applyTheme(theme) {
     root.setAttribute('data-bs-theme', resolvedTheme);
     const themeIcon = document.querySelector('.theme-menu-icon');
     if (themeIcon) {
-        themeIcon.textContent = theme === 'light' ? '☀' : theme === 'dark' ? '☾' : '◐';
+        themeIcon.className = 'theme-menu-icon fa-solid ' +
+            (theme === 'light' ? 'fa-sun' : theme === 'dark' ? 'fa-moon' : 'fa-circle-half-stroke');
     }
     themeButtons.forEach(function (button) {
         const isActive = button.getAttribute('data-theme') === theme;
@@ -128,5 +131,13 @@ if (drawer) {
         link.addEventListener('click', function () {
             drawer.close();
         });
+    });
+}
+
+const ambientAudioButton = document.querySelector('#ambientAudioToggle');
+if (ambientAudioButton) {
+    const ambientAudio = new AmbientAudio(ambientAudioButton);
+    ambientAudioButton.addEventListener('click', function () {
+        ambientAudio.toggle();
     });
 }
