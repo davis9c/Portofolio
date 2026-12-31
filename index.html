@@ -1,357 +1,423 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-bs-theme="light">
 
 <head>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=visibility" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link rel="stylesheet" href="./css/style.css">
-    <script src="./js/script.js"></script>
+    <meta name="description"
+        content="Portofolio Davis Purwo Aji, profesional teknologi informasi dan pengembang aplikasi sederhana.">
     <title>Portofolio - Davis Purwo Aji</title>
+
+    <link href="./vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/script.js?v=20261231-cv3"></script>
 </head>
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
-            <div class="container-fluid px-5">
-                <a class="navbar-brand" href="#home">Davis Purwo Aji</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                    <div class="navbar-nav ms-auto">
-                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
-                        <a class="nav-link" href="#profile">Profile Saya</a>
-                        <a class="nav-link" href="#portfolio">Portofolio</a>
-                        <a class="nav-link" href="#contuctUs">Hubungi Saya</a>
-                    </div>
+        <nav class="navbar fixed-top" aria-label="Navigasi utama">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#home" aria-label="Kembali ke halaman utama">
+                    <span class="brand-mark" aria-hidden="true">D</span>
+                    <span>Davis Purwo Aji</span>
+                </a>
+
+                <div class="desktop-nav ms-auto align-items-center">
+                    <ul class="navbar-nav flex-row gap-1">
+                        <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#profile">Profil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#portfolio">Portofolio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link cv-download" href="/CV-ATS-Davis-Purwo-Aji.pdf"
+                                download aria-label="Generate dan unduh CV format ATS">
+                                Download CV-ATS
+                            </a>
+                        </li>
+                    </ul>
                 </div>
 
+                <div class="theme-control ms-2" role="group" aria-label="Pilihan tema">
+                    <button class="theme-button" type="button" data-theme="light" aria-label="Tema terang"
+                        title="Tema terang">☀</button>
+                    <button class="theme-button" type="button" data-theme="auto" aria-label="Tema otomatis"
+                        title="Mengikuti sistem">A</button>
+                    <button class="theme-button" type="button" data-theme="dark" aria-label="Tema gelap"
+                        title="Tema gelap">☾</button>
+                </div>
+
+                <button class="btn-icon navbar-toggler ms-2" type="button" data-bs-toggle="drawer"
+                    data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false"
+                    aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
+
+                <dialog class="drawer drawer-end" id="navbarDrawer" aria-label="Menu navigasi">
+                    <div class="drawer-header">
+                        <h5 class="drawer-title">Navigasi</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Tutup"></button>
+                    </div>
+                    <div class="drawer-body">
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#profile">Profil</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#portfolio">Portofolio</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link cv-download" href="/CV-ATS-Davis-Purwo-Aji.pdf"
+                                    download aria-label="Generate dan unduh CV format ATS">
+                                    Download CV-ATS
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </dialog>
             </div>
         </nav>
     </header>
-    <section id="home">
-        <div class="container mt-4">
-            <div class="jumbotron">
-                <h1 class="display-4">Selamat Datang, <span id="pengunjung"></span></h1>
-                <p class="lead"></p>
-                <hr class="my-4">
-            </div>
-        </div>
-    </section>
-    <section id="profile">
-        <div class="container mt-4 text-center">
-            <h2 class="display-6">Tentang Saya</h2>
-            <div class="row justify-content-center">
-                <div class="col">
-                    <p>Seorang profesional teknologi informasi yang teliti dan sistematis, dengan keahlian dalam
-                        troubleshooting sistem, integrasi hardware/software, serta manajemen risiko teknis.
-                        Berpengalaman menangani masalah langsung di lapangan dan menyusun solusi berbasis analisis
-                        granular. Memiliki
-                        pendekatan kerja yang terstruktur dan komitmen tinggi terhadap pengembangan diri, siap
-                        berkontribusi dalam proyek yang menuntut kestabilan sistem dan efisiensi operasional.</p>
-                </div>
-            </div>
 
-            <div class="row justify-content-center mb-4">
-                <div class="col">
-                    <img src="./img/passfoto.png" alt="Foto Davis Purwo Aji" id="passfoto"
-                        class="img-fluid rounded mx-auto d-block">
-                    <h5>Davis Purwo Aji</h5>
-                    <p>Malang, 11 April 1995</p>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col text-center ">
-                    <h5>Pendidikan</h5>
-                    <div class="row row-cols-3 row-cols-md-12 g-4 text-center justify-content-center">
-                        <div class="col text-center">
-                            <img src="https://www.ut.ac.id/wp-content/uploads/2015/11/logo-ut-small-transparent-300x226.png"
-                                alt="Logo UT" style="width: 100px;">
-                            <p class="mt-2">S1 Manajemen<br>Univ. Terbuka<br>(2025 - Sekarang)</p>
-                        </div>
-                        <div class="col text-center">
-                            <img src="https://www.umm.ac.id/files/image/Logo_umm.png" alt="Logo UMM"
-                                style="width: 100px;">
-                            <p class="mt-2">D3 Teknik Elektronika<br>Univ. Muhammadiyah Malang<br>(2014 - 2017)</p>
-                        </div>
-                        <div class="col text-center">
-                            <img src="https://smkpgrilmj.sch.id/system/application/views/main-web/berita/smegri.jpg" alt="Logo UMM"
-                                style="width: 100px;">
-                            <p class="mt-2">Ilmu Pengetahuan Alam<br>SMAS PGRI 1 Lumajang<br>(2011 - 2014)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col text-center"></div>
-                <h5>Pengalaman</h5>
-                <div class="row row-cols-2 row-cols-md-6 g-6 text-center justify-content-center">
-                    <div class="col text-center">
-                        <img src="./img/pmp.png" alt="Logo Produk PMP" style="width: 100px;">
-                        <p class="mt-2">Mekanik (Operator+)<br>PT. Penyelesaian Masalah Property<br>(2022)</p>
-                    </div>
-                    <div class="col text-center">
-                        <img src="./img/am.png" alt="Logo Aji Media" style="width: 100px;">
-                        <p class="mt-2">Owner<br>Aji Media<br>(2022 - Sekarang)</p>
-                    </div>
-                    <div class="col text-center">
-                        <img src="./img/sparkle.png" alt="Logo Sparkle" style="width: 100px;">
-                        <p class="mt-2">Software Tester<br>Sparkle IO<br>(2023)</p>
-                    </div>
-                    <div class="col text-center">
-                        <img src="./img/sqd.png" alt="Logo SQD" style="width: 100px;">
-                        <p class="mt-2">Software Tester<br>Subsquid IO<br>(2023-2024)</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <h5>Pelatihan dan Sertifikat</h5>
-                <ul class="list-unstyled">
-                    <li>VSGA - Junior Mobile Programming</li>
-                    <li>OICNDI</li>
-                </ul>
-
-                <h5>Keahlian</h5>
-                <ul class="list-unstyled">
-                    <li>Manajemen Sistem IT</li>
-                    <li>Integrasi Hardware dan Software</li>
-                    <li>Analisis dan Troubleshooting Teknis</li>
-                    <li>Manajemen Risiko Teknologi</li>
-                    <li>Pengembangan dan Implementasi Prosedur Operasional</li>
-                    <li>Komunikasi Teknis dan Pelatihan Pengguna</li>
-                </ul>
-            </div>
-        </div>
-        </div>
-    </section>
-    <section id="portfolio">
-        <div class="container mt-4">
-            <h2 class="display-6">Proyek Saya</h2>
-            <p>Saat ini saya sedang aktif di proyek web3 terutama proyek <a href="https://www.gensyn.ai/"
-                    target="_blank">Gensyn AI</a>, Serta saya juga aktif sembagai Developer di Proyek <a
-                    href="https://soundness.xyz/" target="_blank">Soundness</a>.</p>
-            <p>Banyak sekali program kecil yang saya buat untuk kebutuhan pribadi, adapun yang untuk kebutuhan bersama
-                diantaranya sebagai berikut:</p>
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                <div class="col">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5 class="card-title">Kalkulator Lem ENSA v1</h5>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Aplikasi sederhana untuk menghitung kebutuhan lem pada produksi leaf wrap <a
-                                    href="https://www.alcapone-us.com/products/leaf-wraps/">Al Capone</a>
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://github.com/davis9c/ENSA" target="_blank" class="btn btn-sm btn-primary"><i
-                                    class="fa-solid fa-code-fork"></i> REPO</a>
-                            <a href="https://davis9c.github.io/ENSA/" target="_blank" class="btn btn-sm btn-primary"><i
-                                    class="fas fa-eye"></i> Lihat</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5 class="card-title">Komposisi Warna CMYK</h5>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Aplikasi untuk menghitung komposisi warna CMYK pada proses cetak offset.
-                                Berguna untuk memprediksi konsumsi tinta berdasarkan persentase warna yang diinputkan.
-                                Dikembangkan menggunakan HTML, CSS, dan JavaScript.
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://github.com/davis9c/komposisiwarnacmyk" target="_blank"
-                                class="btn btn-sm btn-primary"><i class="fa-solid fa-code-fork"></i> REPO</a>
-                            <a href="https://davis9c.github.io/komposisiwarnacmyk/" target="_blank"
-                                class="btn btn-sm btn-primary"><i class="fas fa-eye"></i> Lihat</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5 class="card-title">Navigasi Joystick</h5>
-                        </div>
-                        <div class="card-body">
-                            <p class="card-text">
-                                Contoh sederhana untuk mempelajari penggunaan joystick sebagai alat navigasi pada
-                                microcontroller.
-                                Dikembangkan menggunakan Arduino IDE dan modul joystick.
-                            </p>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://github.com/davis9c/AMNavJoyStick" target="_blank"
-                                class="btn btn-sm btn-primary"><i class="fa-solid fa-code-fork"></i> REPO</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="contuctUs">
-        <div class="container mt-4">
-            <h2 class="display-6">Hubungi Saya</h2>
+    <main>
+        <section id="home" class="hero-section">
             <div class="container">
-                <div class="row justify-content-center my-5">
-                    <div class="col-md-8">
-                        <div class="social-icons d-flex flex-wrap justify-content-center gap-4">
-                            <a href="https://github.com/davis9c" target="_blank"
-                                class="social-link text-decoration-none">
-                                <div class="d-flex flex-column align-items-center">
-                                    <i class="fab fa-github fa-3x mb-2"></i>
-                                    <span>Davis Aji</span>
+                <div class="row align-items-center g-5">
+                    <div class="lg:col-7">
+                        <span class="eyebrow">AI-Assisted Developer &amp; Prompt Engineer</span>
+                        <h1 class="hero-title">Mengembangkan program kecil dengan bantuan <span>AI Agent.</span></h1>
+                        <p class="hero-copy">
+                            Saat ini berfokus pada pengembangan program kecil menggunakan Prompt Engineering
+                            dan AI Agent. Latar sebagai Network Engineer mendukung kemampuan analisis,
+                            troubleshooting, dokumentasi, dan penyelesaian masalah secara terstruktur.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a class="btn btn-primary px-4" href="#portfolio">Lihat Portofolio</a>
+                            <a class="btn btn-outline-secondary px-4" href="#contact">Hubungi Saya</a>
+                        </div>
+                        <div class="hero-stats row g-3 mt-4" aria-label="Ringkasan profil">
+                            <div class="col-4">
+                                <strong>AI</strong>
+                                <span>Prompt &amp; Agent</span>
+                            </div>
+                            <div class="col-4">
+                                <strong>Build</strong>
+                                <span>Program Kecil</span>
+                            </div>
+                            <div class="col-4">
+                                <strong>D3</strong>
+                                <span>Elektronika</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-5">
+                        <div class="hero-profile">
+                            <div class="profile-orbit orbit-one" aria-hidden="true"></div>
+                            <div class="profile-orbit orbit-two" aria-hidden="true"></div>
+                            <img src="./img/passfoto.png" alt="Foto Davis Purwo Aji" class="hero-photo">
+                            <div class="availability-card">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <div>
+                                    <small>Tersedia untuk</small>
+                                    <strong>AI &amp; Development Projects</strong>
                                 </div>
-                            </a>
-                            <a href="https://twitter.com/davisplatn" target="_blank"
-                                class="social-link text-decoration-none">
-                                <div class="d-flex flex-column align-items-center">
-                                    <i class="fab fa-x-twitter fa-3x mb-2"></i>
-                                    <span>Davis Aji</span>
-                                </div>
-                            </a>
-                            <a href="https://www.linkedin.com/in/davis9c/" target="_blank"
-                                class="social-link text-decoration-none">
-                                <div class="d-flex flex-column align-items-center">
-                                    <i class="fab fa-linkedin fa-3x mb-2"></i>
-                                    <span>Davis Purwo Aji</span>
-                                </div>
-                            </a>
-                            <a href="https://www.instagram.com/davis9c/" target="_blank"
-                                class="social-link text-decoration-none">
-                                <div class="d-flex flex-column align-items-center">
-                                    <i class="fab fa-instagram fa-3x mb-2"></i>
-                                    <span>Davis Aji</span>
-                                </div>
-                            </a>
-                            <a href="https://www.facebook.com/davis9c" target="_blank"
-                                class="social-link text-decoration-none">
-                                <div class="d-flex flex-column align-items-center">
-                                    <i class="fab fa-facebook fa-3x mb-2"></i>
-                                    <span>Davis Aji</span>
-                                </div>
-                            </a>
-                            <a href="https://wa.me/6285800553311?text=Hallo" target="_blank"
-                                class="social-link text-decoration-none">
-                                <div class="d-flex flex-column align-items-center">
-                                    <i class="fab fa-whatsapp fa-3x mb-2"></i>
-                                    <span>Davis Aji</span>
-                                </div>
-                            </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="text-center mb-4">
-                <p class="h5">- Berbincang dengan Saya -</p>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <form action="https://wa.me/6285800553311?text=Halo%20saya%20ingin%20bertanya" method="get"
-                        target="_blank">
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Pesan</label>
-                            <textarea class="form-control" id="message_wa" name="text" rows="3"
-                                placeholder="Tulis pesan Anda" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-success text-center">
-                            <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
-                        </button>
-                    </form>
-                </div>
-            </div>
-            <div class="text-center mb-4">
-                <p class="h5">- OR -</p>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <form action="mailto:dvisboy@yahoo.com" method="post" enctype="text/plain">
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Nama</label>
-                            <input type="text" id="nama_pengunjung_email" class="form-control" name="name"
-                                placeholder="Nama Kamu" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" name="email" placeholder="Email Kamu" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Pesan</label>
-                            <textarea class="form-control" name="message" rows="3" placeholder="Pesan Kamu"
-                                required>Halo</textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa-solid fa-envelope"></i> Kirim <span class="d-none d-md-inline">ke
-                                dvisboy@yahoo.com</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Vitur Tombol Go To Top -->
-    <button id="btnGoTop" class="btn btn-primary rounded-circle">
-        ↑
-    </button>
+        </section>
 
-    <footer>
-        <div class="text-center p-3 bg-light">
-            © 2024 Copyright
+        <section id="profile" class="content-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Tentang Saya</span>
+                    <h2>Profil Profesional</h2>
+                </div>
+
+                <div class="row g-4 align-items-stretch">
+                    <div class="lg:col-7">
+                        <article class="surface-card h-100">
+                            <h3>Tentang Saya</h3>
+                            <p>
+                                Profesional IT yang teliti dan sistematis dengan pengalaman menangani
+                                infrastruktur jaringan rumah sakit, troubleshooting konektivitas,
+                                konfigurasi perangkat jaringan, monitoring layanan, serta dukungan
+                                operasional teknologi informasi.
+                            </p>
+                            <p class="mb-0">
+                                Memiliki pendekatan kerja berbasis analisis dan dokumentasi untuk
+                                mempertahankan stabilitas layanan jaringan serta memastikan gangguan
+                                dapat ditangani secara terstruktur.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="lg:col-5">
+                        <article class="surface-card h-100">
+                            <h3>Keahlian Utama</h3>
+                            <div class="skill-list">
+                                <span>Network Troubleshooting</span>
+                                <span>LAN, WAN &amp; WLAN</span>
+                                <span>VLAN &amp; Routing</span>
+                                <span>DHCP, DNS &amp; NAT</span>
+                                <span>Firewall &amp; VPN</span>
+                                <span>Network Monitoring</span>
+                                <span>Cabling &amp; Fiber Optic</span>
+                                <span>IT Asset Management</span>
+                                <span>Incident Handling</span>
+                                <span>Dokumentasi Topologi</span>
+                                <span>Network Security</span>
+                                <span>Linux &amp; Virtualisasi</span>
+                                <span>Prompt Engineering</span>
+                                <span>AI-Assisted Development</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-1">
+                    <div class="col">
+                        <article class="surface-card certification-card">
+                            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+                                <div>
+                                    <h3 class="mb-1">Fokus Pengembangan Saat Ini</h3>
+                                    <p class="mb-0">Belajar mandiri melalui YouTube dan membangun program kecil dengan bantuan AI Agent.</p>
+                                </div>
+                            </div>
+                            <div class="certification-list">
+                                <span>Prompt Engineering</span>
+                                <span>AI Agent Workflow</span>
+                                <span>Automasi Tugas</span>
+                                <span>Prototyping Aplikasi</span>
+                                <span>Pengembangan Dengan AI</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-1">
+                    <div class="lg:col-6">
+                        <article class="surface-card h-100">
+                            <h3>Pendidikan</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div>
+                                        <small>2025 - Sekarang</small>
+                                        <strong>S1 Manajemen</strong>
+                                        <span>Universitas Terbuka</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div>
+                                        <small>2014 - 2017</small>
+                                        <strong>D3 Teknik Elektronika - Teknik Komputer dan Jaringan</strong>
+                                        <span>Universitas Muhammadiyah Malang</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div>
+                                        <small>2011 - 2014</small>
+                                        <strong>Ilmu Pengetahuan Alam</strong>
+                                        <span>SMAS PGRI 1 Lumajang</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="lg:col-6">
+                        <article class="surface-card h-100">
+                            <h3>Pengalaman</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div>
+                                        <small>2026 - Sekarang</small>
+                                        <strong>Network Engineer</strong>
+                                        <span>RSUD AR ROZY</span>
+                                        <p class="timeline-description">
+                                            Mengelola infrastruktur jaringan internal, melakukan troubleshooting
+                                            konektivitas, konfigurasi perangkat aktif dan pasif, monitoring layanan,
+                                            serta mendukung ketersediaan sistem IT klinis dan operasional rumah sakit.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div>
+                                        <small>2022 - Sekarang</small>
+                                        <strong>Owner</strong>
+                                        <span>Aji Media</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div>
+                                        <small>2023 - 2024</small>
+                                        <strong>Software Tester</strong>
+                                        <span>Subsquid IO</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div>
+                                        <small>2023</small>
+                                        <strong>Software Tester</strong>
+                                        <span>Sparkle IO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="content-section section-tinted">
+            <div class="container">
+                <div class="section-heading d-flex flex-wrap align-items-end justify-content-between gap-3">
+                    <div>
+                        <span class="eyebrow">Portofolio</span>
+                        <h2>Proyek Pilihan</h2>
+                    </div>
+                </div>
+
+                <p class="section-intro">
+                    Fokus pada proyek infrastruktur jaringan, monitoring, troubleshooting,
+                    wireless enterprise, dan pengembangan laboratorium jaringan.
+                </p>
+
+                <div class="row g-4">
+                    <div class="md:col-6 xl:col-4">
+                        <article class="project-card h-100">
+                            <div class="project-number">01</div>
+                            <span class="project-type">Infrastruktur Rumah Sakit</span>
+                            <h3>Segmentasi Jaringan VLAN</h3>
+                            <p>
+                                Perancangan segmentasi jaringan klinis, administrasi, tamu,
+                                dan perangkat IT dengan routing serta kontrol akses.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="md:col-6 xl:col-4">
+                        <article class="project-card h-100">
+                            <div class="project-number">02</div>
+                            <span class="project-type">Monitoring Jaringan</span>
+                            <h3>Observability Infrastruktur</h3>
+                            <p>
+                                Monitoring perangkat melalui SNMP, visualisasi status layanan,
+                                alert gangguan, dan analisis performa jaringan.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="md:col-6 xl:col-4">
+                        <article class="project-card h-100">
+                            <div class="project-number">03</div>
+                            <span class="project-type">Operasional &amp; Troubleshooting</span>
+                            <h3>Incident &amp; Maintenance</h3>
+                            <p>
+                                Diagnosa konektivitas, pemeliharaan perangkat aktif dan pasif,
+                                dokumentasi link, dan pencatatan penanganan gangguan.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="md:col-6 xl:col-4">
+                        <article class="project-card h-100">
+                            <div class="project-number">04</div>
+                            <span class="project-type">Wireless Enterprise</span>
+                            <h3>Implementasi Jaringan Wi-Fi</h3>
+                            <p>
+                                Perencanaan coverage, konfigurasi access point, optimasi roaming,
+                                segmentasi SSID, dan penguatan keamanan WPA.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="md:col-6 xl:col-4">
+                        <article class="project-card h-100">
+                            <div class="project-number">05</div>
+                            <span class="project-type">Prompt Engineering &amp; AI Agent</span>
+                            <h3>Prototipe Aplikasi Kecil Berbasis AI</h3>
+                            <p>
+                                Eksplorasi prompt, alur kerja AI Agent, dan pengembangan prototipe
+                                aplikasi sederhana untuk otomatisasi serta kebutuhan operasional.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Kontak</span>
+                    <h2>Berbincang dengan Saya</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="lg:col-5">
+                        <article class="contact-panel h-100">
+                            <h3>Temukan Saya</h3>
+                            <p>Terhubung melalui platform profesional atau kirim pesan langsung.</p>
+                            <div class="social-grid">
+                                <a href="https://github.com/davis9c" target="_blank" rel="noopener">
+                                    <strong>GitHub</strong><span>davis9c ↗</span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/davis9c/" target="_blank" rel="noopener">
+                                    <strong>LinkedIn</strong><span>Davis Purwo Aji ↗</span>
+                                </a>
+                                <a href="https://twitter.com/davisplatn" target="_blank" rel="noopener">
+                                    <strong>X / Twitter</strong><span>@davisplatn ↗</span>
+                                </a>
+                                <a href="https://www.instagram.com/davis9c/" target="_blank" rel="noopener">
+                                    <strong>Instagram</strong><span>@davis9c ↗</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="lg:col-7">
+                        <article class="surface-card contact-form-card">
+                            <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+                                <div>
+                                    <span class="eyebrow">Pesan Cepat</span>
+                                    <h3 class="mb-0">WhatsApp</h3>
+                                </div>
+                                <span class="status-badge">Aktif</span>
+                            </div>
+                            <form action="https://wa.me/6285800553311" method="get" target="_blank"
+                                rel="noopener">
+                                <div class="mb-3">
+                                    <label for="nama-kontak" class="form-label">Nama</label>
+                                    <input type="text" class="form-control" id="nama-kontak"
+                                        name="name" placeholder="Nama Anda" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="pesan-wa" class="form-label">Pesan</label>
+                                    <textarea class="form-control" id="pesan-wa" name="text" rows="4"
+                                        placeholder="Tulis pesan Anda" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success px-4">Kirim via WhatsApp</button>
+                            </form>
+                            <div class="email-link mt-4">
+                                <span>Atau kirim email</span>
+                                <a href="mailto:dvisboy@yahoo.com">dvisboy@yahoo.com</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>© 2026 Davis Purwo Aji</span>
+            <a href="#home">Kembali ke atas ↑</a>
         </div>
     </footer>
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
-        </script>
-    <!-- Modal -->
-    <div class="modal fade" id="welcomeModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Selamat Datang</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Ini adalah halaman portofolio sederhana saya.</p>
-                    <p>Siapa nama kamu?</p>
-                    <input type="text" placeholder="Nama Kamu" id="nama_pengunjung" class="form-control" required>
-                    <div id="peringatan-wajib"></div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" id="welcomebtn"
-                        data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
 
-
+    <button id="btnGoTop" type="button" class="go-top" aria-label="Kembali ke atas">↑</button>
 </body>
 
-
 </html>
-
-
-
-
