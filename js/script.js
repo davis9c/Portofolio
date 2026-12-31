@@ -1,46 +1,95 @@
-$(document).ready(function () {
-    console.log("Halaman sudah siap dimuat!");
+const root = document.documentElement;
+const themeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-theme]'));
+const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const storedTheme = localStorage.getItem('portfolio-theme') || 'auto';
 
-    // Cek saat modal mau ditutup
-    $('#welcomeModal').on('hide.bs.modal', function (event) {
-        const nama = $('#nama_pengunjung').val().trim();
-
-        if (!nama) {
-            event.preventDefault(); // Batalkan penutupan modal
-            $('#nama_pengunjung').addClass('is-invalid');
-            $('#peringatan-wajib').html('<div class="alert alert-danger" role="alert">WAJIB ISI NAMA!</div>');
-        }
+function applyTheme(theme) {
+    let resolvedTheme = theme;
+    if (theme === 'auto') {
+        resolvedTheme = mediaQuery.matches ? 'dark' : 'light';
+    }
+    root.setAttribute('data-bs-theme', resolvedTheme);
+    themeButtons.forEach(function (button) {
+        const isActive = button.getAttribute('data-theme') === theme;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
+}
 
-    // Saat modal sudah benar-benar ditutup
-    $('#welcomeModal').on('hidden.bs.modal', function () {
-        const nama = $('#nama_pengunjung').val().trim();
-        myModal.hide();
-        $('#pengunjung').text(nama);
-        $('#nama_pengunjung_email').val(nama);
-        $('#message_wa').val('Hallo, Saya ' + nama + ', saya ingin bertanya tentang layanan Anda.');
-        console.log("Nama pengunjung:", nama);
-    });
-
-    // Tampilkan modal saat halaman dimuat
-    const myModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
-    //myModal.show();
-
-    // fitur go to top
-     $(window).scroll(function () {
-      if ($(this).scrollTop() > 200) {
-        $('#btnGoTop').fadeIn();
-      } else {
-        $('#btnGoTop').fadeOut();
-      }
-    });
-
-    // Klik tombol → scroll ke atas
-    $('#btnGoTop').click(function () {
-      $('html, body').animate({ scrollTop: 0 }, 600);
-      return false;
+themeButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+        const theme = button.getAttribute('data-theme');
+        localStorage.setItem('portfolio-theme', theme);
+        applyTheme(theme);
     });
 });
 
+mediaQuery.addEventListener('change', function () {
+    if ((localStorage.getItem('portfolio-theme') || 'auto') === 'auto') {
+        applyTheme('auto');
+    }
+});
 
+applyTheme(storedTheme);
 
+const goTopButton = document.querySelector('#btnGoTop');
+
+function updateScrollElements() {
+    if (goTopButton) {
+        goTopButton.classList.toggle('visible', window.scrollY > 320);
+    }
+    const sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+    let currentId = 'home';
+    sections.forEach(function (section) {
+        if (window.scrollY >= section.offsetTop - 180) {
+            currentId = section.id;
+        }
+    });
+    Array.prototype.slice.call(document.querySelectorAll('.navbar a[href^="#"]')).forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+}
+
+window.addEventListener('scroll', updateScrollElements, { passive: true });
+updateScrollElements();
+
+if (goTopButton) {
+    goTopButton.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+const drawer = document.querySelector('#navbarDrawer');
+const drawerToggle = document.querySelector('[data-bs-toggle="drawer"]');
+const drawerClose = document.querySelector('[data-bs-dismiss="drawer"]');
+
+if (drawerToggle) {
+    drawerToggle.addEventListener('click', function () {
+        if (drawer && !drawer.open) {
+            drawer.showModal();
+            drawerToggle.setAttribute('aria-expanded', 'true');
+        }
+    });
+}
+
+if (drawerClose) {
+    drawerClose.addEventListener('click', function () {
+        if (drawer) {
+            drawer.close();
+        }
+        drawerToggle.setAttribute('aria-expanded', 'false');
+    });
+}
+
+if (drawer) {
+    drawer.addEventListener('close', function () {
+        if (drawerToggle) {
+            drawerToggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+    Array.prototype.slice.call(drawer.querySelectorAll('a[href^="#"]')).forEach(function (link) {
+        link.addEventListener('click', function () {
+            drawer.close();
+        });
+    });
+}
