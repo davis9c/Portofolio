@@ -1,6 +1,9 @@
 services:
   portfolio:
     image: ghcr.io/davis9c/portofolio:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: portfolio
     ports:
       - "8080:8080"

@@ -12,7 +12,7 @@
         integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
         crossorigin="anonymous">
     <link rel="stylesheet" href="./css/style.css">
-    <script type="module" src="./js/script.js?v=20261231-cv3"></script>
+    <script type="module" src="./js/script.js?v=20261231-cv5"></script>
 </head>
 
 <body>
@@ -39,13 +39,26 @@
                     </ul>
                 </div>
 
-                <div class="theme-control ms-2" role="group" aria-label="Pilihan tema">
-                    <button class="theme-button" type="button" data-theme="light" aria-label="Tema terang"
-                        title="Tema terang">☀</button>
-                    <button class="theme-button" type="button" data-theme="auto" aria-label="Tema otomatis"
-                        title="Mengikuti sistem">A</button>
-                    <button class="theme-button" type="button" data-theme="dark" aria-label="Tema gelap"
-                        title="Tema gelap">☾</button>
+                <div class="theme-control ms-2">
+                    <button class="theme-menu-toggle" type="button" aria-haspopup="menu"
+                        aria-expanded="false" aria-label="Pilihan tema" title="Pilihan tema">
+                        <span class="theme-menu-icon" aria-hidden="true">◐</span>
+                        <span class="theme-menu-chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="theme-menu" role="menu" aria-label="Pilihan tema">
+                        <button class="theme-menu-option" type="button" role="menuitem"
+                            data-theme="light" aria-label="Tema terang">
+                            <span aria-hidden="true">☀</span><span>Terang</span>
+                        </button>
+                        <button class="theme-menu-option" type="button" role="menuitem"
+                            data-theme="auto" aria-label="Tema otomatis">
+                            <span aria-hidden="true">◐</span><span>Otomatis</span>
+                        </button>
+                        <button class="theme-menu-option" type="button" role="menuitem"
+                            data-theme="dark" aria-label="Tema gelap">
+                            <span aria-hidden="true">☾</span><span>Gelap</span>
+                        </button>
+                    </div>
                 </div>
 
                 <button class="btn-icon navbar-toggler ms-2" type="button" data-bs-toggle="drawer"
@@ -118,7 +131,7 @@
                                 <span class="status-dot" aria-hidden="true"></span>
                                 <div>
                                     <small>Tersedia untuk</small>
-                                    <strong>AI &amp; Development Projects</strong>
+                                    <strong>AI, Development &amp; IT Support</strong>
                                 </div>
                             </div>
                         </div>
@@ -412,7 +425,7 @@
 
     <footer class="site-footer">
         <div class="container d-flex flex-wrap justify-content-between gap-2">
-            <span>© 2026 Davis Purwo Aji</span>
+            <span>© 2027 Davis Purwo Aji</span>
             <a href="#home">Kembali ke atas ↑</a>
         </div>
     </footer>

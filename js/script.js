@@ -9,6 +9,10 @@ function applyTheme(theme) {
         resolvedTheme = mediaQuery.matches ? 'dark' : 'light';
     }
     root.setAttribute('data-bs-theme', resolvedTheme);
+    const themeIcon = document.querySelector('.theme-menu-icon');
+    if (themeIcon) {
+        themeIcon.textContent = theme === 'light' ? '☀' : theme === 'dark' ? '☾' : '◐';
+    }
     themeButtons.forEach(function (button) {
         const isActive = button.getAttribute('data-theme') === theme;
         button.classList.toggle('active', isActive);
@@ -21,8 +25,41 @@ themeButtons.forEach(function (button) {
         const theme = button.getAttribute('data-theme');
         localStorage.setItem('portfolio-theme', theme);
         applyTheme(theme);
+        const themeControl = document.querySelector('.theme-control');
+        const themeToggle = document.querySelector('.theme-menu-toggle');
+        if (themeControl) {
+            themeControl.classList.remove('open');
+        }
+        if (themeToggle) {
+            themeToggle.setAttribute('aria-expanded', 'false');
+        }
     });
 });
+
+const themeControl = document.querySelector('.theme-control');
+const themeToggle = document.querySelector('.theme-menu-toggle');
+
+if (themeToggle && themeControl) {
+    themeToggle.addEventListener('click', function () {
+        const isOpen = themeControl.classList.toggle('open');
+        themeToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (event) {
+        if (!themeControl.contains(event.target)) {
+            themeControl.classList.remove('open');
+            themeToggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            themeControl.classList.remove('open');
+            themeToggle.setAttribute('aria-expanded', 'false');
+            themeToggle.focus();
+        }
+    });
+}
 
 mediaQuery.addEventListener('change', function () {
     if ((localStorage.getItem('portfolio-theme') || 'auto') === 'auto') {
