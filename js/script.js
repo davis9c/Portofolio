@@ -5,6 +5,17 @@ const themeButtons = Array.prototype.slice.call(document.querySelectorAll('[data
 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 const storedTheme = 'auto';
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (!reduceMotion.matches) {
+    window.addEventListener('pointermove', function (event) {
+        const x = Math.round((event.clientX / window.innerWidth) * 100);
+        const y = Math.round((event.clientY / window.innerHeight) * 100);
+        document.body.style.setProperty('--pointer-x', x + '%');
+        document.body.style.setProperty('--pointer-y', y + '%');
+    }, { passive: true });
+}
+
 function applyTheme(theme) {
     let resolvedTheme = theme;
     if (theme === 'auto') {
@@ -135,9 +146,52 @@ if (drawer) {
 }
 
 const ambientAudioButton = document.querySelector('#ambientAudioToggle');
+let ambientAudio = null;
 if (ambientAudioButton) {
-    const ambientAudio = new AmbientAudio(ambientAudioButton);
+    ambientAudio = new AmbientAudio(ambientAudioButton);
     ambientAudioButton.addEventListener('click', function () {
         ambientAudio.toggle();
+    });
+}
+
+const welcomeDialog = document.querySelector('#welcomeDialog');
+const closeWelcomeDialog = document.querySelector('#closeWelcomeDialog');
+const startWelcomeAmbience = document.querySelector('#startWelcomeAmbience');
+
+function markWelcomeSeen() {
+    sessionStorage.setItem('portfolio-welcome-seen', '1');
+}
+
+if (welcomeDialog) {
+    const hasSeenWelcome = sessionStorage.getItem('portfolio-welcome-seen') === '1';
+    if (!hasSeenWelcome) {
+        window.setTimeout(function () {
+            if (typeof welcomeDialog.showModal === 'function') {
+                welcomeDialog.showModal();
+            }
+        }, 350);
+    }
+
+    if (closeWelcomeDialog) {
+        closeWelcomeDialog.addEventListener('click', function () {
+            markWelcomeSeen();
+            welcomeDialog.close();
+        });
+    }
+
+    if (startWelcomeAmbience) {
+        startWelcomeAmbience.addEventListener('click', function () {
+            markWelcomeSeen();
+            if (ambientAudio) {
+                ambientAudio.play();
+            }
+            welcomeDialog.close();
+        });
+    }
+
+    welcomeDialog.addEventListener('cancel', function (event) {
+        event.preventDefault();
+        markWelcomeSeen();
+        welcomeDialog.close();
     });
 }

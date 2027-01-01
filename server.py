@@ -150,6 +150,10 @@ def timestamped_cv():
     wrapped_text("Aji Media", 9.5, 12, True)
     bullet("Mengelola kebutuhan teknologi dan operasional usaha.")
 
+    wrapped_text("2022 | Operator Plus (Mechanic)", 10, 12, True)
+    wrapped_text("PT. Penyelesaian Masalah Properti (PTPN X)", 9.5, 12, True)
+    bullet("Bekerja di divisi WRAPS pada operasional produksi produk Al Capone Wrap.")
+
     wrapped_text("2023 - 2024 | Software Tester", 10, 12, True)
     wrapped_text("Subsquid IO", 9.5, 12, True)
     wrapped_text("2023 | Software Tester", 10, 12, True)

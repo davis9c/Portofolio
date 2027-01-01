@@ -7,13 +7,14 @@
     <meta name="description"
         content="Portofolio Davis Purwo Aji, profesional teknologi informasi dan pengembang aplikasi sederhana.">
     <title>Portofolio - Davis Purwo Aji</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b5bd6'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white'%3ED%3C/text%3E%3C/svg%3E">
 
     <link href="./vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="./css/style.css?v=20261231-theme7">
-    <script type="module" src="./js/script.js?v=20261231-cv10"></script>
+    <link rel="stylesheet" href="./css/style.css?v=20261231-floating-theme">
+    <script type="module" src="./js/script.js?v=20261231-floating-theme-v2"></script>
 </head>
 
 <body>
@@ -38,27 +39,6 @@
                             </a>
                         </li>
                     </ul>
-                </div>
-
-                <div class="theme-control ms-2">
-                    <button class="theme-menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false"
-                        aria-label="Pilihan tema" title="Pilihan tema">
-                        <i class="theme-menu-icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
-                    </button>
-                    <div class="theme-menu" role="menu" aria-label="Pilihan tema">
-                        <button class="theme-menu-option" type="button" role="menuitem" data-theme="light"
-                            aria-label="Tema terang">
-                            <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Terang</span>
-                        </button>
-                        <button class="theme-menu-option" type="button" role="menuitem" data-theme="auto"
-                            aria-label="Tema otomatis">
-                            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Otomatis</span>
-                        </button>
-                        <button class="theme-menu-option" type="button" role="menuitem" data-theme="dark"
-                            aria-label="Tema gelap">
-                            <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Gelap</span>
-                        </button>
-                    </div>
                 </div>
 
                 <button class="btn-icon navbar-toggler ms-2" type="button" data-bs-toggle="drawer"
@@ -437,18 +417,60 @@
     <footer class="site-footer">
         <div class="container d-flex flex-wrap justify-content-between gap-2">
             <span>© 2027 Davis Purwo Aji</span>
-            <a href="#home">Kembali ke atas ↑</a>
         </div>
     </footer>
 
     <button id="btnGoTop" type="button" class="go-top" aria-label="Kembali ke atas">↑</button>
-    <button id="ambientAudioToggle" type="button" class="ambient-audio-toggle" aria-label="Putar musik latar"
-        aria-pressed="false" title="Putar musik latar">
-        <i class="ambient-audio-icon fa-solid fa-volume-xmark" aria-hidden="true"></i>
-        <span class="ambient-equalizer" aria-hidden="true">
-            <span></span><span></span><span></span>
-        </span>
-    </button>
+    <div class="floating-controls" aria-label="Kontrol tampilan dan audio">
+        <div class="theme-control">
+            <button class="theme-menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false"
+                aria-label="Pilihan tema" title="Pilihan tema">
+                <i class="theme-menu-icon fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+            </button>
+            <div class="theme-menu" role="menu" aria-label="Pilihan tema">
+                <button class="theme-menu-option" type="button" role="menuitem" data-theme="light"
+                    aria-label="Tema terang">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Terang</span>
+                </button>
+                <button class="theme-menu-option" type="button" role="menuitem" data-theme="auto"
+                    aria-label="Tema otomatis">
+                    <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Otomatis</span>
+                </button>
+                <button class="theme-menu-option" type="button" role="menuitem" data-theme="dark"
+                    aria-label="Tema gelap">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Gelap</span>
+                </button>
+            </div>
+        </div>
+        <button id="ambientAudioToggle" type="button" class="ambient-audio-toggle" aria-label="Putar musik latar"
+            aria-pressed="false" title="Putar musik latar">
+            <i class="ambient-audio-icon fa-solid fa-volume-xmark" aria-hidden="true"></i>
+            <span class="ambient-equalizer" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
+    </div>
+
+    <dialog class="welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeDialogTitle">
+        <div class="welcome-dialog-icon" aria-hidden="true">
+            <i class="fa-solid fa-wave-square"></i>
+        </div>
+        <div class="welcome-dialog-content">
+            <span class="eyebrow">Selamat Datang</span>
+            <h2 id="welcomeDialogTitle">Portofolio Davis Purwo Aji</h2>
+            <p>Aktifkan ambience lembut saat menjelajahi profil dan proyek.</p>
+        </div>
+        <div class="welcome-dialog-actions">
+            <button type="button" class="btn btn-outline-secondary" id="closeWelcomeDialog">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                Tutup
+            </button>
+            <button type="button" class="btn btn-primary" id="startWelcomeAmbience">
+                <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                Nyalakan Ambience
+            </button>
+        </div>
+    </dialog>
 </body>
 
 </html>
